@@ -75,6 +75,7 @@ foreach ($classement as $joueur) {
     echo "<td>" . $joueur["points"] . "</td>";
     echo "</tr>";
     $position++;
+    
 }
 ?>
     </table>
