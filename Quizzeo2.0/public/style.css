@@ -1,0 +1,604 @@
+/* ==========================================================
+   QUIZZEO - Feuille de style principale
+   ========================================================== */
+
+/* ---------- Variables de couleurs (réutilisables avec var(--nom)) ---------- */
+:root {
+    --fond: #f7f5fb;          /* Couleur de fond de la page */
+    --texte: #252033;         /* Couleur du texte principal */
+    --purple: #5e2d9b;        /* Violet principal (header, titres, boutons) */
+    --purple-dark: #472078;   /* Violet foncé (survol des boutons) */
+    --red: #f0283c;           /* Rouge d'accentuation */
+    --orange: #ff8c00;        /* Orange (contour de focus clavier) */
+    --bord: #e2daec;          /* Couleur des bordures */
+    --juste: #166534;         /* Texte vert : bonne réponse */
+    --juste-fond: #e7f6ec;    /* Fond vert : bonne réponse */
+    --faux: #991b1b;          /* Texte rouge : mauvaise réponse */
+    --faux-fond: #fdeaea;     /* Fond rouge : mauvaise réponse */
+    --vide: #854d0e;          /* Texte jaune : sans réponse */
+    --vide-fond: #fdf3dc;     /* Fond jaune : sans réponse */
+}
+
+/* ---------- Réglages généraux ---------- */
+
+/* Les marges et bordures sont comprises dans la largeur des éléments */
+* {
+    box-sizing: border-box;
+}
+
+/* Page en colonne pour que le pied de page reste toujours en bas */
+body {
+    margin: 0;
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--texte);
+    background: var(--fond);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Le contenu principal occupe tout l'espace disponible */
+main {
+    flex: 1;
+    padding: 1.7rem 0 3rem;
+}
+
+/* Conteneur centré qui limite la largeur du contenu */
+.conteneur {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 1.2rem;
+}
+
+/* ---------- En-tête (header) ---------- */
+
+/* Bandeau violet en haut de page */
+.entete {
+    background: var(--purple);
+    color: #fff;
+    box-shadow: 0 3px 14px #32224924;
+    position: relative;
+    z-index: 5;
+}
+
+/* Logo à gauche, navigation à droite */
+.entete-contenu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    min-height: 68px;
+}
+
+/* Bloc logo + nom du site */
+.identite {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    color: white !important;
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: .02em;
+}
+
+/* Logo affiché dans le header */
+.logo-img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 9px;
+}
+
+/* ---------- Navigation (navbar) ---------- */
+
+.entete nav {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+}
+
+/* Liens de la navbar et bouton du menu "Catégories" */
+.entete nav > a,
+.menu-categories summary {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    padding: .55rem .75rem;
+    border-radius: .5rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+/* Cache la flèche par défaut du navigateur sur <summary> */
+.menu-categories summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Ajoute une petite flèche personnalisée après "Catégories" */
+.menu-categories summary:after {
+    content: ' ▾';
+    font-size: .75em;
+}
+
+/* Surbrillance au survol, ou quand le menu est ouvert */
+.entete nav > a:hover,
+.menu-categories summary:hover,
+.menu-categories[open] summary {
+    background: #ffffff20;
+}
+
+/* Le menu déroulant se positionne par rapport à ce conteneur */
+.menu-categories {
+    position: relative;
+}
+
+/* Liste déroulante des catégories */
+.dropdown {
+    position: absolute;
+    right: 0;
+    top: calc(100% + .35rem);
+    min-width: 190px;
+    padding: .4rem;
+    background: white;
+    border: 1px solid var(--bord);
+    border-radius: .7rem;
+    box-shadow: 0 12px 28px #1b10352a;
+}
+
+/* Liens à l'intérieur du menu déroulant */
+.dropdown a {
+    display: block;
+    padding: .55rem .7rem;
+    color: var(--purple);
+    text-decoration: none;
+    border-radius: .4rem;
+}
+
+.dropdown a:hover {
+    background: #f1eafb;
+}
+
+/* ---------- Pied de page ---------- */
+
+.pied {
+    background: #eee8f5;
+    padding: 1rem 0;
+    font-size: .9rem;
+    margin-top: auto;
+}
+
+/* ---------- Titres et liens ---------- */
+
+h1 {
+    color: var(--purple);
+    font-size: clamp(1.7rem, 3vw, 2.25rem); /* Taille adaptative selon l'écran */
+    line-height: 1.2;
+    margin: 0 0 1.1rem;
+}
+
+h2 {
+    font-size: 1.22rem;
+    line-height: 1.35;
+    margin: .55rem 0;
+}
+
+a {
+    color: var(--purple);
+}
+
+/* ---------- Bandeau d'accueil (image Quizzeo) ---------- */
+
+.hero {
+    text-align: center;
+    background: #fff;
+    border: 1px solid var(--bord);
+    border-radius: 1rem;
+    padding: 1rem 1rem 1.6rem;
+    margin: 0 0 2rem;
+    box-shadow: 0 8px 24px #43236c0d;
+}
+
+/* L'image s'adapte à la largeur disponible (900px maximum) */
+.hero img {
+    display: block;
+    width: min(100%, 900px);
+    height: auto;
+    margin: 0 auto;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    margin: .1rem 0 1rem;
+}
+
+/* ---------- Grilles de cartes ---------- */
+
+/* Grille des quiz : 3 colonnes */
+.grille-categories,
+.grille-quiz {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0 0 2rem;
+}
+
+/* Grille des catégories : 5 colonnes (une par catégorie) */
+.grille-categories {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* Aspect de base des cartes, fieldsets et corrections */
+.carte,
+fieldset,
+.correction {
+    background: #fff;
+    border: 1px solid var(--bord);
+    border-radius: .75rem;
+    padding: 1.1rem 1.2rem;
+    margin: 0 0 1rem;
+}
+
+/* Cartes de quiz : contenu en colonne, bouton poussé en bas */
+.grille-quiz .carte {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.grille-quiz .carte .bouton {
+    margin-top: auto;
+}
+
+/* ---------- Cartes de catégories ---------- */
+
+.categorie-card {
+    display: flex;
+    min-height: 124px;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    box-shadow: 0 4px 14px #3723510a;
+    transition: transform .16s, box-shadow .16s; /* Animation fluide au survol */
+}
+
+/* La carte se soulève légèrement au survol */
+.categorie-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px #37235118;
+}
+
+/* Petite étiquette arrondie avec le nom de la catégorie */
+.categorie-tag {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: .16rem .6rem;
+    background: #f1eafb;
+    color: var(--purple);
+    border-radius: 99px;
+    font-size: .82rem;
+    font-weight: 700;
+}
+
+/* Nombre de quiz en rouge */
+.categorie-card strong {
+    color: var(--red);
+}
+
+/* Texte secondaire (nombre de questions) */
+.meta {
+    color: #605a6b;
+    font-size: .9rem;
+    margin: .4rem 0 1rem;
+}
+
+/* ---------- Boutons ---------- */
+
+.bouton {
+    display: inline-block;
+    padding: .67rem 1.05rem;
+    font: inherit;
+    font-weight: 700;
+    color: #fff;
+    background: var(--purple);
+    border: 2px solid var(--purple);
+    border-radius: .5rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.bouton:hover {
+    background: var(--purple-dark);
+    border-color: var(--purple-dark);
+}
+
+/* Variante blanche avec texte violet */
+.bouton.secondaire {
+    background: #fff;
+    color: var(--purple);
+}
+
+.bouton.secondaire:hover {
+    background: #f1eafb;
+}
+
+/* ---------- Formulaires ---------- */
+
+fieldset {
+    margin: 0 0 1rem;
+}
+
+/* Titre de chaque question */
+legend {
+    font-weight: 750;
+    padding: 0 .4rem;
+    color: var(--purple);
+}
+
+/* Chaque choix de réponse est cliquable sur toute sa ligne */
+label {
+    display: block;
+    margin: .45rem 0;
+    cursor: pointer;
+}
+
+/* Champ texte avec son libellé (ex. pseudo) */
+.champ {
+    font-weight: 650;
+    cursor: default;
+}
+
+.champ input[type=text],
+.champ select {
+    display: block;
+    width: 100%;
+    margin-top: .25rem;
+    padding: .65rem .75rem;
+    font: inherit;
+    border: 1px solid #aaa0b6;
+    border-radius: .45rem;
+    background: white;
+}
+
+/* Ligne de champs qui passe à la ligne si l'écran est étroit */
+.ligne-choix {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.ligne-choix .champ {
+    flex: 1 1 14rem;
+}
+
+.bonne {
+    font-weight: 400;
+    padding-bottom: .6rem;
+    white-space: nowrap;
+}
+
+/* Boutons radio légèrement agrandis */
+input[type=radio] {
+    margin-right: .5rem;
+    transform: scale(1.12);
+}
+
+/* Groupe de boutons côte à côte */
+.actions {
+    display: flex;
+    gap: .8rem;
+    flex-wrap: wrap;
+}
+
+/* ---------- Messages (erreur / succès) ---------- */
+
+.message {
+    padding: .8rem 1rem;
+    border-radius: .5rem;
+    margin: 0 0 1rem;
+    border: 1px solid #d7c9e5;
+    background: #fff;
+}
+
+.message ul {
+    margin: .3rem 0 0;
+    padding-left: 1.2rem;
+}
+
+/* Message d'erreur en rouge */
+.message.erreur {
+    background: var(--faux-fond);
+    color: var(--faux);
+    border-color: var(--faux);
+}
+
+/* Message de succès en vert */
+.message.succes {
+    background: var(--juste-fond);
+    color: var(--juste);
+    border-color: var(--juste);
+}
+
+/* ---------- Résultat et correction ---------- */
+
+/* Gros score affiché en haut du résultat */
+.score {
+    font-size: 2.6rem;
+    font-weight: 850;
+    color: var(--purple);
+    margin: 0 0 1rem;
+}
+
+/* Bloc de correction avec une épaisse bordure gauche colorée */
+.correction {
+    border-left-width: 6px;
+}
+
+.correction p {
+    margin: .2rem 0;
+}
+
+.correction .verdict {
+    font-weight: 700;
+}
+
+/* Bonne réponse : vert */
+.correction.juste {
+    border-left-color: var(--juste);
+    background: var(--juste-fond);
+}
+
+/* Mauvaise réponse : rouge */
+.correction.faux {
+    border-left-color: var(--faux);
+    background: var(--faux-fond);
+}
+
+/* Sans réponse : jaune */
+.correction.vide {
+    border-left-color: var(--vide);
+    background: var(--vide-fond);
+}
+
+/* ---------- Tableau du classement ---------- */
+
+/* Permet de faire défiler le tableau horizontalement sur mobile */
+.table-scroll {
+    overflow-x: auto;
+}
+
+.classement {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+    border: 1px solid var(--bord);
+    border-radius: .8rem;
+    overflow: hidden; /* Garde les coins arrondis */
+}
+
+.classement th,
+.classement td {
+    text-align: left;
+    padding: .85rem 1rem;
+    border-bottom: 1px solid var(--bord);
+}
+
+/* Ligne d'en-tête du tableau */
+.classement th {
+    color: var(--purple);
+    background: #f0eaf7;
+}
+
+/* Pas de trait sous la dernière ligne */
+.classement tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Podium : fond or, argent, bronze */
+.classement .top1 {
+    background: #fff6dc;
+}
+
+.classement .top2 {
+    background: #f4f5f8;
+}
+
+.classement .top3 {
+    background: #fff0e6;
+}
+
+/* Médailles (1re colonne) plus grandes pour le podium */
+.classement .top1 td:first-child,
+.classement .top2 td:first-child,
+.classement .top3 td:first-child {
+    font-size: 1.3rem;
+}
+
+/* Pseudos du podium en gras (2e colonne) */
+.classement .top1 td:nth-child(2),
+.classement .top2 td:nth-child(2),
+.classement .top3 td:nth-child(2) {
+    font-weight: 800;
+}
+
+/* ---------- Accessibilité ---------- */
+
+/* Contour orange visible lors de la navigation au clavier */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 2px;
+}
+
+/* ==========================================================
+   RESPONSIVE (adaptation aux petits écrans)
+   ========================================================== */
+
+/* Tablette : 2 colonnes de quiz, 3 colonnes de catégories */
+@media (max-width: 850px) {
+    .grille-quiz {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grille-categories {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Mobile : tout en une seule colonne, header et tableau compactés */
+@media (max-width: 600px) {
+    /* Logo au-dessus de la navigation */
+    .entete-contenu {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-top: .7rem;
+        padding-bottom: .7rem;
+        gap: .3rem;
+    }
+
+    .entete nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0;
+        flex-wrap: wrap;
+    }
+
+    .entete nav > a,
+    .menu-categories summary {
+        padding: .45rem .38rem;
+        font-size: .9rem;
+    }
+
+    /* Le menu déroulant s'aligne à gauche */
+    .dropdown {
+        left: 0;
+        right: auto;
+    }
+
+    .grille-quiz,
+    .grille-categories {
+        grid-template-columns: 1fr;
+    }
+
+    .categorie-card {
+        min-height: 100px;
+    }
+
+    .hero {
+        padding: .6rem .6rem 1.2rem;
+    }
+
+    /* Tableau du classement plus compact */
+    .classement th,
+    .classement td {
+        padding: .65rem .55rem;
+        font-size: .88rem;
+    }
+}
